@@ -1,7 +1,17 @@
 // HSK 2.0 vocabulary pools. Each entry: [hanzi, pinyin, english].
-// A session draws 15 random words from the chosen level's pool.
 
-export const LEVELS = [
+export type RawWord = [hanzi: string, pinyin: string, english: string];
+
+export interface Level {
+  id: number;
+  name: string;
+  numeral: string;
+  tag: string;
+  blurb: string;
+  words: RawWord[];
+}
+
+export const LEVELS: Level[] = [
   {
     id: 1,
     name: "HSK 1",

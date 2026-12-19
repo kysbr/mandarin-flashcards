@@ -4,110 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zì Flash — Mandarin flashcards</title>
-  <meta name="description" content="Learn Mandarin 15 words at a time with HSK-based flashcards." />
+  <meta name="description" content="Memorize Mandarin words faster with spaced repetition, HSK 1–6 flashcards and daily streaks." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23E3792F'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23E9E9C7' font-family='sans-serif' font-weight='900'%3E%E5%AD%97%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=Poppins:wght@400;500;600&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
-  <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
-  </script>
 </head>
 <body>
-  <header class="topbar">
-    <a href="#/" class="logo" aria-label="Home"><span class="logo-zh">字</span> Zì Flash</a>
-    <nav class="topnav">
-      <a href="#/levels">Levels</a>
-    </nav>
-  </header>
-
-  <!-- LANDING -->
-  <section class="view view-landing" data-view="landing">
-    <div class="landing-copy">
-      <p class="eyebrow">HSK 1 – 6 · Mandarin Chinese</p>
-      <h1 class="headline">Fifteen words.<br /><span class="accent">One flip</span> at a time.</h1>
-      <p class="lede">
-        Mandarin can feel like a wall of characters. Break it into bite-sized decks:
-        pick your HSK level, get 15 random words, flip, and remember.
-      </p>
-      <a href="#/levels" class="btn btn-primary btn-big">Start learning <span aria-hidden="true">→</span></a>
-      <ul class="stats">
-        <li><strong>6</strong><span>HSK levels</span></li>
-        <li><strong>15</strong><span>words a deck</span></li>
-        <li><strong>∞</strong><span>random shuffles</span></li>
-      </ul>
-    </div>
-    <div class="landing-stage">
-      <div class="stage-disc" aria-hidden="true"></div>
-      <canvas id="hero-canvas" aria-label="A 3D character saying hello in Mandarin"></canvas>
-    </div>
-  </section>
-
-  <!-- LEVEL PICKER -->
-  <section class="view view-levels" data-view="levels" hidden>
-    <div class="section-head">
-      <p class="eyebrow">Step 1</p>
-      <h2 class="section-title">Pick your level</h2>
-      <p class="lede">Based on the HSK (汉语水平考试) exam. Each deck is 15 words drawn at random, so every visit is different.</p>
-    </div>
-    <div class="level-grid" id="level-grid"></div>
-  </section>
-
-  <!-- STUDY -->
-  <section class="view view-study" data-view="study" hidden>
-    <div class="study-head">
-      <a href="#/levels" class="back-link">← Levels</a>
-      <h2 class="study-title" id="study-title">HSK 1</h2>
-      <button class="btn btn-ghost btn-small" id="reshuffle">New 15</button>
-    </div>
-
-    <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-bar"></div></div>
-    <p class="counter" id="counter">1 / 15</p>
-
-    <div class="card-wrap">
-      <button class="card" id="card" aria-label="Flashcard. Press to flip.">
-        <div class="card-inner">
-          <div class="card-face card-front">
-            <span class="card-label">Character</span>
-            <span class="hanzi" id="hanzi"></span>
-            <span class="pinyin" id="pinyin"></span>
-            <span class="hint">Tap to flip</span>
-          </div>
-          <div class="card-face card-back">
-            <span class="card-label">Meaning</span>
-            <span class="english" id="english"></span>
-            <span class="back-hanzi" id="back-hanzi"></span>
-          </div>
-        </div>
-      </button>
-    </div>
-
-    <div class="controls">
-      <button class="btn btn-round" id="prev" aria-label="Previous card">←</button>
-      <button class="btn btn-learning" id="mark-learning">Still learning</button>
-      <button class="btn btn-known" id="mark-known">Got it</button>
-      <button class="btn btn-round" id="next" aria-label="Next card">→</button>
-    </div>
-    <p class="keys">Space to flip · ← → to move · 1 still learning · 2 got it</p>
-  </section>
-
-  <!-- RESULTS -->
-  <section class="view view-results" data-view="results" hidden>
-    <div class="results-card">
-      <p class="eyebrow">Deck complete</p>
-      <h2 class="section-title" id="results-title">太棒了!</h2>
-      <p class="results-score"><strong id="known-count">0</strong> of 15 known</p>
-      <div class="results-list" id="results-list"></div>
-      <div class="results-actions">
-        <button class="btn btn-primary" id="again">New 15 words</button>
-        <button class="btn btn-ghost" id="review-missed">Review missed</button>
-        <a href="#/levels" class="btn btn-ghost">Change level</a>
-      </div>
-    </div>
-  </section>
-
-  <script type="module" src="js/app.js"></script>
-  <script type="module" src="js/scene.js"></script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>
