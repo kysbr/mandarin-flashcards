@@ -458,6 +458,7 @@ a { color: inherit; }
 /* ---------- Nav + streak chip ---------- */
 .topnav { display: flex; align-items: center; gap: 26px; }
 .topnav a.active { color: var(--tangerine); }
+.topnav a { white-space: nowrap; }
 .flame { width: 1em; height: 1em; fill: var(--pistachio-deep); stroke: var(--green); stroke-width: 1.4; vertical-align: -0.12em; }
 .flame.lit { fill: var(--tangerine); stroke: var(--tangerine-dark); }
 .topnav .streak-chip {
@@ -841,6 +842,14 @@ kbd {
   .kpi-value { font-size: 2.2rem; }
   .card { aspect-ratio: 4 / 5; }
   .controls .btn-learning, .controls .btn-known { flex: 1; }
+}
+/* Small phones: tighten the top bar so it fits on one line. */
+@media (max-width: 400px) {
+  .topbar { padding-left: 14px; padding-right: 14px; }
+  .logo-zh { width: 34px; height: 34px; font-size: 1.1rem; border-radius: 10px; }
+  .topnav { gap: 10px; }
+  .topnav a { font-size: 0.72rem; letter-spacing: 0.02em; }
+  .topnav .streak-chip { padding: 3px 9px 3px 7px; font-size: 0.85rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
