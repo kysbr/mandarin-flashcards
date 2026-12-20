@@ -73,20 +73,6 @@ Every change went through the same checks:
 2. **Type check and build** (`npm run build`).
 3. **A real browser.** The site was opened headless at desktop and phone sizes (from 320px to 2560px wide) to take screenshots, look for sideways scrolling and console errors, and click through a full study set.
 
-### Timeline
-
-| PR | What changed |
-| --- | --- |
-| [#1](https://github.com/kysbr/mandarin-flashcards/pull/1) | First version: landing page with Zi, HSK 1–6 levels, flashcards with character, pinyin and meaning |
-| [#2](https://github.com/kysbr/mandarin-flashcards/pull/2) | Moved to React + Vite; added spaced repetition, streaks and the progress dashboard |
-| [#3](https://github.com/kysbr/mandarin-flashcards/pull/3) | How to page with Zi climbing the stairs; bigger landing hero; levels in a 3 × 2 grid; near-white background |
-| [#4](https://github.com/kysbr/mandarin-flashcards/pull/4) | Steps beside the stairs; landing page fits one screen on desktop |
-| [#5](https://github.com/kysbr/mandarin-flashcards/pull/5) | Removed the frame around the stairs; Zi stays in view for the whole climb |
-| [#6](https://github.com/kysbr/mandarin-flashcards/pull/6) | Tried optional accounts (Supabase) to sync progress across devices |
-| [#7](https://github.com/kysbr/mandarin-flashcards/pull/7) | Removed accounts again to keep the site free of a backend; progress stays in the browser |
-| [#8](https://github.com/kysbr/mandarin-flashcards/pull/8) | Better phone layout: landing hero, study buttons, dashboard heatmap |
-| Next | Simpler flashcards (no arrows or shortcut hints, "N left" on the progress line), a bigger centred card, and this README |
-
 ### How the app fits together
 
 ```mermaid
@@ -108,23 +94,6 @@ npm run dev      # http://localhost:5173
 npm test         # tests for the review schedule and streaks
 npm run build    # static site in dist/, deployable to any static host
 ```
-
-## Structure
-
-| Path | What it does |
-| --- | --- |
-| `src/data/words.ts` | Word lists for HSK 1–6 |
-| `src/lib/srs.ts` | Spaced-repetition schedule, deck building, level stats |
-| `src/lib/streaks.ts` | Current and longest streak |
-| `src/lib/store.ts` | Progress saved in `localStorage`, read through `useProgress()` |
-| `src/lib/speech.ts` | Pronunciation through the browser's text-to-speech |
-| `src/pages/` | Landing, Levels, Study (with results), Dashboard, How to |
-| `src/components/mascot.tsx` | Zi: the model, poses (wave, walk, cheer) and pointer tracking |
-| `src/components/Hero3D.tsx` | Landing scene: Zi waving with a speech bubble |
-| `src/components/StairsScene.tsx` | How to scene: Zi climbing the six stairs |
-| `src/components/Heatmap.tsx`, `LevelBar.tsx` | Dashboard charts |
-| `src/styles.css` | All styles and the palette |
-| `docs/` | Images used in this README |
 
 ## Keyboard
 
