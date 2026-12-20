@@ -146,15 +146,19 @@ function Climber({ onStep }: { onStep: (step: number) => void }) {
   );
 }
 
-const LOOK = new THREE.Vector3(3.5, 2.6, 0);
+// Centre of the staircase, flag and mascot, and how much room they need around it.
+const LOOK = new THREE.Vector3(3.75, 2.55, 0);
+const HALF_W = 5.0;
+const HALF_H = 3.0;
 
 function Framing() {
   const { camera, size } = useThree();
   useEffect(() => {
     const aspect = size.width / size.height;
-    // Keep the whole staircase in view on narrow canvases.
-    const dist = aspect < 1.1 ? 21 : aspect < 1.5 ? 17 : 15;
-    camera.position.set(1.8, 5.2, dist);
+    const t = Math.tan(THREE.MathUtils.degToRad((camera as THREE.PerspectiveCamera).fov / 2));
+    // Back off far enough that the whole scene fits both the width and the height.
+    const dist = Math.max(HALF_H / t, HALF_W / (t * aspect)) + 1.4;
+    camera.position.set(LOOK.x - 1.6, LOOK.y + dist * 0.2, dist);
     camera.lookAt(LOOK);
   }, [camera, size]);
   return null;
