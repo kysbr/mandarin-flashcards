@@ -1,6 +1,8 @@
 import { useEffect } from "react";
 import { HashRouter, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
+import AuthRedirects from "./components/AuthRedirects";
 import TopBar from "./components/TopBar";
+import { ForgotPassword, LogIn, ResetPassword, SignUp } from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
 import HowTo from "./pages/HowTo";
 import Landing from "./pages/Landing";
@@ -24,6 +26,7 @@ export default function App() {
   return (
     <HashRouter>
       <ScrollToTop />
+      <AuthRedirects />
       <TopBar />
       <main>
         <Routes>
@@ -32,6 +35,10 @@ export default function App() {
           <Route path="/study/:level" element={<StudyRoute />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/how-to" element={<HowTo />} />
+          <Route path="/login" element={<LogIn />} />
+          <Route path="/signup" element={<SignUp />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

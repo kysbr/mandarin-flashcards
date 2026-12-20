@@ -1,4 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
+import AccountMenu from "./AccountMenu";
 import { dayKey } from "../lib/dates";
 import { useProgress } from "../lib/store";
 import { currentStreak, practicedToday } from "../lib/streaks";
@@ -35,6 +36,7 @@ export default function TopBar() {
           <Flame lit={safe} />
           {streak}
         </Link>
+        <AccountMenu />
       </nav>
     </header>
   );
