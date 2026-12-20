@@ -1,9 +1,20 @@
 // GitHub-style activity calendar: one cell per day, darker green = more reviews.
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { addDays, formatDay, weekday, type DayKey } from "../lib/dates";
 import type { Activity } from "../lib/streaks";
 
-const WEEKS = 26;
+/** About six months on wider screens, three and a half on phones so every week fits without scrolling. */
+const WIDE_WEEKS = 26;
+const NARROW_WEEKS = 15;
+const narrowQuery = window.matchMedia("(max-width: 560px)");
+const useNarrow = () =>
+  useSyncExternalStore(
+    (l) => {
+      narrowQuery.addEventListener("change", l);
+      return () => narrowQuery.removeEventListener("change", l);
+    },
+    () => narrowQuery.matches,
+  );
 /** Upper bounds (inclusive) of each colour step after "none". */
 const STEPS = [9, 24, 49, Infinity];
 const stepFor = (n: number) => (n === 0 ? 0 : STEPS.findIndex((max) => n <= max) + 1);
@@ -11,6 +22,7 @@ const STEP_LABELS = ["No reviews", "1–9", "10–24", "25–49", "50+"];
 
 export default function Heatmap({ activity, today }: { activity: Activity; today: DayKey }) {
   const [hover, setHover] = useState<{ day: DayKey; x: number; y: number } | null>(null);
+  const WEEKS = useNarrow() ? NARROW_WEEKS : WIDE_WEEKS;
 
   // Columns are weeks (Sunday first), ending with the week containing today.
   const start = addDays(today, -(weekday(today) + (WEEKS - 1) * 7));
@@ -23,13 +35,15 @@ export default function Heatmap({ activity, today }: { activity: Activity; today
     const prev = i > 0 ? weeks[i - 1][0] : null;
     return !prev || first.slice(5, 7) !== prev.slice(5, 7) ? formatDay(first, { month: "short" }) : "";
   });
+  // A label needs about two columns of room: drop the first one if the next month starts right after it.
+  if (monthLabels[0] && (monthLabels[1] || monthLabels[2])) monthLabels[0] = "";
 
   return (
     <div className="heatmap" onMouseLeave={() => setHover(null)}>
       {/* One CSS grid, filled column by column: a label column, then one column per week. */}
       <div
         className="heatmap-grid"
-        style={{ gridTemplateColumns: `28px repeat(${WEEKS}, 1fr)` }}
+        style={{ gridTemplateColumns: `28px repeat(${WEEKS}, minmax(0, 1fr))` }}
         aria-label={`Daily reviews over the last ${WEEKS} weeks`}
         role="group"
       >
