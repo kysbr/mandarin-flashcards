@@ -53,19 +53,7 @@ Palette: Tangerine `#E3792F`, Soft Pistachio `#E9E9C7`, Retro Green `#30673A`.
 
 ## How we built it
 
-Zì Flash was built in short loops. Each request became a small branch and was checked before it became a pull request. Feedback on the result, often a screenshot, started the next loop.
-
-```mermaid
-flowchart LR
-    A["Brief<br/>a request or a screenshot<br/>of what to change"] --> B["Design<br/>layout, palette,<br/>data model"]
-    B --> C["Build<br/>one branch<br/>per change"]
-    C --> D["Check<br/>tests, type check, build,<br/>browser screenshots on<br/>desktop and phone"]
-    D -- "something off" --> C
-    D --> E["Pull request<br/>with what changed<br/>and how it was tested"]
-    E --> F["Merge<br/>to main"]
-    F --> G["Feedback<br/>try it, spot what<br/>to improve"]
-    G --> A
-```
+Zì Flash was built in short loops. Each request became a small branch and was checked before it became a pull request.
 
 Every change went through the same checks:
 
