@@ -146,10 +146,10 @@ function Climber({ onStep }: { onStep: (step: number) => void }) {
   );
 }
 
-// Centre of the staircase, flag and mascot, and how much room they need around it.
-const LOOK = new THREE.Vector3(3.75, 2.55, 0);
-const HALF_W = 5.0;
-const HALF_H = 3.0;
+// Centre of the scene (from the mascot's start on the ground to the flag) and how much room it needs.
+const LOOK = new THREE.Vector3(3.2, 2.5, 0);
+const HALF_W = 5.9;
+const HALF_H = 3.1;
 
 function Framing() {
   const { camera, size } = useThree();

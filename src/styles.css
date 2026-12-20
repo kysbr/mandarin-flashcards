@@ -706,15 +706,11 @@ a { color: inherit; }
   align-items: start;
   margin-bottom: 36px;
 }
-/* The staircase sits in a framed panel that stays in view beside the steps. */
+/* The staircase stays in view beside the steps as you scroll. */
 .stairs-stage {
   position: sticky;
   top: 24px;
   aspect-ratio: 5 / 4;
-  background: #f4f4dc;
-  border: 3px solid var(--green);
-  border-radius: var(--radius);
-  overflow: hidden;
 }
 .stairs-stage > div { position: absolute !important; inset: 0; }
 .stairs-canvas { cursor: default; }
