@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { HashRouter, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import TopBar from "./components/TopBar";
 import Dashboard from "./pages/Dashboard";
+import HowTo from "./pages/HowTo";
 import Landing from "./pages/Landing";
 import Levels from "./pages/Levels";
 import Study from "./pages/Study";
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/levels" element={<Levels />} />
           <Route path="/study/:level" element={<StudyRoute />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/how-to" element={<HowTo />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
