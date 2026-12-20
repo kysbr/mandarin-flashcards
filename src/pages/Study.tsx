@@ -55,12 +55,6 @@ export default function Study() {
   const byId = (id: string) => session.deck.find((w) => w.id === id)!;
   const word = session.done ? null : byId(session.queue[session.pos]);
 
-  const goTo = (pos: number) => {
-    if (pos < 0) return;
-    setFlipped(false);
-    setSession((s) => (pos >= s.queue.length ? { ...s, done: true } : { ...s, pos }));
-  };
-
   const answer = (a: Answer) => {
     if (!word) return;
     const id = word.id;
@@ -96,9 +90,7 @@ export default function Study() {
         e.preventDefault(); // stop a focused button from also "clicking"
         (document.activeElement as HTMLElement | null)?.blur();
         setFlipped((f) => !f);
-      } else if (e.key === "ArrowRight") goTo(session.pos + 1);
-      else if (e.key === "ArrowLeft") goTo(session.pos - 1);
-      else if (e.key === "1") answer("learning");
+      } else if (e.key === "1") answer("learning");
       else if (e.key === "2") answer("known");
       else if (e.key.toLowerCase() === "s" && word) speak(word.hanzi);
     };
@@ -120,7 +112,8 @@ export default function Study() {
     );
   }
 
-  const answered = Object.keys(session.first).length;
+  // Cards still to go, including missed words that come back later in the set.
+  const left = session.queue.length - session.pos;
   const status = session.latest[word!.id];
   const isRepeat = session.queue.indexOf(word!.id) < session.pos;
 
@@ -137,14 +130,21 @@ export default function Study() {
         </button>
       </div>
 
-      <div className="progress" aria-hidden="true">
-        <div className="progress-bar" style={{ width: `${(answered / session.deck.length) * 100}%` }} />
+      <div className="progress-row">
+        <div
+          className="progress"
+          role="progressbar"
+          aria-label="Cards done in this set"
+          aria-valuemin={0}
+          aria-valuemax={session.queue.length}
+          aria-valuenow={session.pos}
+        >
+          <div className="progress-bar" style={{ width: `${(session.pos / session.queue.length) * 100}%` }} />
+        </div>
+        <span className="left-count">{left} left</span>
       </div>
       <div className="study-meta">
-        <span className="counter">
-          {answered} / {session.deck.length} answered
-          {isRepeat && <span className="repeat-tag">Again</span>}
-        </span>
+        {isRepeat && <span className="repeat-tag">Again</span>}
         <label className="toggle">
           <input type="checkbox" checked={hidePinyin} onChange={(e) => setHidePinyin(e.target.checked)} />
           <span>Hide pinyin</span>
@@ -198,14 +198,9 @@ export default function Study() {
       </div>
 
       <div className="controls">
-        <button className="btn btn-round" onClick={() => goTo(session.pos - 1)} aria-label="Previous card">←</button>
         <button className="btn btn-learning" onClick={() => answer("learning")}>Still learning</button>
         <button className="btn btn-known" onClick={() => answer("known")}>Got it</button>
-        <button className="btn btn-round" onClick={() => goTo(session.pos + 1)} aria-label="Next card">→</button>
       </div>
-      <p className="keys">
-        Space to flip · ← → to move · 1 still learning · 2 got it{canSpeak && " · S to hear it"}
-      </p>
     </section>
   );
 }

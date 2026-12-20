@@ -1,4 +1,4 @@
-// How-to page: the mascot climbs six numbered stairs (one per step), then cheers at the top.
+// How-to page: Zi, the mascot, climbs six numbered stairs (one per step), then cheers at the top.
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import * as THREE from "three";
@@ -171,7 +171,7 @@ export default function StairsScene({ onStep }: { onStep: (step: number) => void
   return (
     <Canvas
       className="stairs-canvas"
-      aria-label="The Zì Flash mascot climbing six numbered steps"
+      aria-label="Zi, the Zì Flash mascot, climbing six numbered steps"
       dpr={[1, 2]}
       shadows
       frameloop={reduceMotion ? "demand" : "always"}

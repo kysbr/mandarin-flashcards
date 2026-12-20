@@ -132,7 +132,6 @@ a { color: inherit; }
 .btn-small { font-size: 0.85rem; padding: 9px 18px; }
 .btn-ghost { background: transparent; }
 .btn-ghost:hover { background: var(--pistachio-deep); }
-.btn-round { width: 56px; height: 56px; padding: 0; font-size: 1.3rem; }
 .btn-known { background: var(--green); color: var(--pistachio); box-shadow: 0 4px 0 var(--green-dark); }
 .btn-learning { background: var(--tangerine); color: var(--pistachio); }
 
@@ -254,7 +253,7 @@ a { color: inherit; }
 }
 
 /* ---------- Study ---------- */
-.view-study { max-width: 760px; margin: 0 auto; }
+.view-study { max-width: 940px; margin: 0 auto; }
 .study-head {
   display: flex;
   align-items: center;
@@ -278,6 +277,18 @@ a { color: inherit; }
   font-size: 1.8rem;
   margin: 0;
 }
+.progress-row { display: flex; align-items: center; gap: 14px; }
+.progress-row .progress { flex: 1; }
+.left-count {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  min-width: 4.6em;
+  text-align: right;
+}
 .progress {
   height: 12px;
   border: 3px solid var(--green);
@@ -290,13 +301,6 @@ a { color: inherit; }
   width: 0;
   background: var(--tangerine);
   transition: width 0.3s ease;
-}
-.counter {
-  font-family: var(--display);
-  font-weight: 800;
-  text-align: center;
-  margin: 14px 0 18px;
-  letter-spacing: 0.06em;
 }
 
 .card-wrap { perspective: 1400px; }
@@ -338,7 +342,7 @@ a { color: inherit; }
   padding: 28px;
   text-align: center;
 }
-.card-front { background: #f4f4dc; color: var(--green); }
+.card-front { background: #fcfcf4; color: var(--green); }
 .card-back { background: var(--green); color: var(--pistachio); transform: rotateY(180deg); }
 .card-label {
   position: absolute;
@@ -409,14 +413,14 @@ a { color: inherit; }
   justify-content: center;
   gap: 14px;
   margin-top: 34px;
-  flex-wrap: wrap;
 }
+/* Two answer buttons of equal width. */
+.controls .btn-learning, .controls .btn-known { flex: 1; max-width: 240px; }
 /* Flat buttons on the flashcard page */
 .view-study .btn,
 .view-study .btn:hover,
 .view-study .btn:active { box-shadow: none; }
 
-.keys { text-align: center; font-size: 0.8rem; opacity: 0.6; margin-top: 18px; }
 
 /* ---------- Results ---------- */
 .view-results { display: grid; place-items: center; }
@@ -524,9 +528,8 @@ a { color: inherit; }
   color: var(--pistachio);
   vertical-align: middle;
 }
-.repeat-tag { margin-left: 10px; }
-.study-meta { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 18px; }
-.study-meta .counter { margin: 0; }
+.study-meta { display: flex; align-items: center; gap: 10px; min-height: 26px; margin: 14px 0 18px; }
+.study-meta .toggle { margin-left: auto; }
 .toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 500; cursor: pointer; }
 .toggle input { accent-color: var(--green); width: 18px; height: 18px; cursor: pointer; }
 .card { position: relative; }
@@ -818,6 +821,27 @@ kbd {
   .view-landing .features p { font-size: clamp(0.86rem, 1.85vh, 1.02rem); }
 }
 
+/* Desktop flashcards: the study area fills the screen below the top bar,
+   centred, with the card as big as the window height allows. */
+@media (min-width: 901px) {
+  .view-study {
+    min-height: calc(100vh - 84px);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 0;
+    padding-bottom: 3vh;
+  }
+  .view-study .study-head { margin-top: 0; }
+  .view-study .card { max-height: max(340px, calc(100vh - 380px)); }
+  .view-study .hanzi { font-size: clamp(5rem, 15vh, 10rem); }
+  .view-study .hanzi.long { font-size: clamp(3.6rem, 9vh, 6.4rem); }
+  .view-study .pinyin { font-size: clamp(1.6rem, 3.6vh, 2.3rem); }
+  .view-study .english { font-size: clamp(2.2rem, 6vh, 3.6rem); }
+  .view-study .controls .btn-learning, .view-study .controls .btn-known { max-width: 280px; min-height: 64px; font-size: 1.1rem; }
+}
+
 /* ---------- Responsive ---------- */
 /* Phones and tablets: a smaller mascot on top, so the headline and the
    main button are on the first screen. */
@@ -857,10 +881,8 @@ kbd {
   .row-count { display: none; }
   .kpi-value { font-size: 2.2rem; }
   .card { aspect-ratio: 4 / 5; }
-  /* One row: ← [Still learning] [Got it] →, answer buttons the same size. */
-  .controls { display: grid; grid-template-columns: 46px 1fr 1fr 46px; gap: 8px; margin-top: 24px; }
-  .controls .btn-round { width: 46px; height: 46px; font-size: 1.1rem; align-self: center; }
-  .controls .btn-learning, .controls .btn-known { min-height: 60px; padding: 8px 10px; font-size: 0.92rem; line-height: 1.15; text-align: center; }
+  .controls { gap: 10px; margin-top: 24px; }
+  .controls .btn-learning, .controls .btn-known { min-height: 58px; padding: 10px 12px; font-size: 0.95rem; }
   .heatmap-grid { min-width: 0; gap: 3px; }
 }
 /* Small phones: tighten the top bar so it fits on one line. */
@@ -870,10 +892,6 @@ kbd {
   .topnav { gap: 10px; }
   .topnav a { font-size: 0.72rem; letter-spacing: 0.02em; }
   .topnav .streak-chip { padding: 3px 9px 3px 7px; font-size: 0.85rem; }
-}
-/* Touch screens have no keyboard shortcuts to show. */
-@media (hover: none) and (pointer: coarse) {
-  .keys { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

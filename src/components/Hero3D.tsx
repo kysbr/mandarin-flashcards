@@ -1,4 +1,4 @@
-// Landing-page hero: the mascot waving, with a Mandarin speech bubble.
+// Landing-page hero: Zi, the mascot, waving, with a Mandarin speech bubble.
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -147,7 +147,7 @@ export default function Hero3D() {
   return (
     <Canvas
       className="hero-canvas"
-      aria-label="A 3D character cheering you on in Mandarin"
+      aria-label="Zi, the Zì Flash mascot, waving and saying hello in Mandarin"
       dpr={[1, 2]}
       shadows
       frameloop={reduceMotion ? "demand" : "always"}

@@ -48,7 +48,6 @@ const KEYS: [string, string][] = [
   ["Space", "Flip the card"],
   ["2", "Got it"],
   ["1", "Still learning"],
-  ["←  →", "Previous / next card"],
   ...(canSpeak ? ([["S", "Hear the word"]] as [string, string][]) : []),
 ];
 
