@@ -7,6 +7,8 @@ import { canSpeak, speak } from "../lib/speech";
 import { getProgress, recordAnswer, setHidePinyin, useProgress } from "../lib/store";
 import { currentStreak } from "../lib/streaks";
 import { Flame } from "../components/TopBar";
+import { useAuth } from "../lib/auth";
+import { accountsEnabled } from "../lib/supabase";
 
 type Answer = "known" | "learning";
 
@@ -219,6 +221,7 @@ function Results({
   onReviewMissed: (missed: Word[]) => void;
 }) {
   const { cards, activity } = useProgress();
+  const { status } = useAuth();
   const today = dayKey();
   const streak = currentStreak(activity, today);
   const known = session.deck.filter((w) => session.first[w.id] === "known").length;
@@ -260,6 +263,13 @@ function Results({
           )}
           <Link to="/dashboard" className="btn btn-ghost">See progress</Link>
         </div>
+
+        {accountsEnabled && status === "guest" && !session.practice && (
+          <p className="results-guest">
+            Saved on this device only. <Link to="/signup" state={{ from: "/dashboard" }}>Create a free account</Link> to keep
+            your progress on any device.
+          </p>
+        )}
       </div>
     </section>
   );

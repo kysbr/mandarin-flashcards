@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import Heatmap from "../components/Heatmap";
 import LevelBar, { LevelBarLegend } from "../components/LevelBar";
 import { Flame } from "../components/TopBar";
@@ -7,9 +7,13 @@ import { addDays, dayKey } from "../lib/dates";
 import { levelStats, levelWords } from "../lib/srs";
 import { resetProgress, useProgress } from "../lib/store";
 import { currentStreak, longestStreak, practicedToday } from "../lib/streaks";
+import { useAuth } from "../lib/auth";
+import { accountsEnabled } from "../lib/supabase";
 
 export default function Dashboard() {
   const { cards, activity } = useProgress();
+  const { status, account } = useAuth();
+  const notice = (useLocation().state as { notice?: string } | null)?.notice;
   const today = dayKey();
 
   const streak = currentStreak(activity, today);
@@ -49,6 +53,22 @@ export default function Dashboard() {
           {next.stats.due > 0 ? `Review ${next.stats.due} due in ${next.lvl.name}` : `Study ${next.lvl.name}`} →
         </Link>
       </div>
+
+      {notice && <p className="auth-alert ok dash-notice" role="status">{notice}</p>}
+
+      {accountsEnabled && status === "guest" && (
+        <div className="guest-banner">
+          <span className="feature-zh" aria-hidden="true">存</span>
+          <p>
+            <strong>You're studying as a guest.</strong> Your progress is saved in this browser only.
+            Create a free account to keep it safe and study on any device.
+          </p>
+          <div className="guest-actions">
+            <Link to="/signup" state={{ from: "/dashboard" }} className="btn btn-primary btn-small">Create account</Link>
+            <Link to="/login" state={{ from: "/dashboard" }} className="btn btn-ghost btn-small">Log in</Link>
+          </div>
+        </div>
+      )}
 
       {!safe && (
         <p className={`streak-nudge ${streak > 0 ? "at-risk" : ""}`}>
@@ -116,14 +136,16 @@ export default function Dashboard() {
 
       <div className="dash-foot">
         <p>
-          Progress is saved in this browser.{" "}
-          {empty ? "Nothing to reset yet." : "Clearing your browser data will erase it."}
+          {account
+            ? `Progress is saved to your account (${account.email}).`
+            : `Progress is saved in this browser. ${empty ? "Nothing to reset yet." : "Clearing your browser data will erase it."}`}
         </p>
         {!empty && (
           <button
             className="link-button"
             onClick={() => {
-              if (confirm("Reset all progress and streaks? This can't be undone.")) resetProgress();
+              const where = account ? " on every device signed in to your account" : "";
+              if (confirm(`Reset all progress and streaks${where}? This can't be undone.`)) resetProgress();
             }}
           >
             Reset progress
