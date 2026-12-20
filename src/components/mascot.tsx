@@ -1,4 +1,4 @@
-// The Zì Flash mascot, shared by the landing hero and the How-to staircase.
+// Zi, the Zì Flash mascot, shared by the landing hero and the How-to staircase.
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type ReactNode, type RefObject } from "react";
 import * as THREE from "three";
@@ -102,7 +102,7 @@ export interface MascotPose {
 }
 
 /**
- * The mascot. Its feet rest at local y ≈ 0.27; with `platform` it stands on
+ * Zi, the mascot. Its feet rest at local y ≈ 0.27; with `platform` it stands on
  * a tangerine plinth whose top is at y = 0.28.
  */
 export function Mascot({
