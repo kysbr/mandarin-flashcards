@@ -44,9 +44,13 @@ export default function Landing() {
           <Link to="/levels" className="btn btn-primary btn-big">
             {started ? "Continue memorizing" : "Start memorizing"} <span aria-hidden="true">→</span>
           </Link>
-          {started && (
+          {started ? (
             <Link to="/dashboard" className="btn btn-ghost btn-big">
               My progress
+            </Link>
+          ) : (
+            <Link to="/how-to" className="btn btn-ghost btn-big">
+              How it works
             </Link>
           )}
         </div>

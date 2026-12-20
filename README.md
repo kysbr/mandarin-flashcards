@@ -30,7 +30,7 @@ npm run build    # static site in dist/, deployable to any static host
 | `src/lib/streaks.ts` | Current and longest streak |
 | `src/lib/store.ts` | Progress saved in `localStorage`, read through `useProgress()` |
 | `src/lib/speech.ts` | Pronunciation through the browser's text-to-speech |
-| `src/pages/` | Landing, Levels, Study (with results), Dashboard |
+| `src/pages/` | Landing, Levels, Study (with results), Dashboard, How to |
 | `src/components/Hero3D.tsx` | 3D character on the landing page (react-three-fiber) |
 | `src/styles.css` | Styles and palette (Tangerine `#E3792F`, Soft Pistachio `#E9E9C7`, Retro Green `#30673A`) |
 

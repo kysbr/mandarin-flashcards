@@ -25,6 +25,7 @@ export default function TopBar() {
       <nav className="topnav">
         <NavLink to="/levels">Levels</NavLink>
         <NavLink to="/dashboard">Dashboard</NavLink>
+        <NavLink to="/how-to">How to</NavLink>
         <Link
           to="/dashboard"
           className={`streak-chip ${safe ? "safe" : ""}`}
