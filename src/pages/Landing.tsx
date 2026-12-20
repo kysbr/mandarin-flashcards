@@ -54,17 +54,6 @@ export default function Landing() {
             </Link>
           )}
         </div>
-        <ul className="features">
-          {FEATURES.map((f) => (
-            <li key={f.title}>
-              <span className="feature-zh" aria-hidden="true">{f.zh}</span>
-              <div>
-                <strong>{f.title}</strong>
-                <p>{f.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
       </div>
       <div className="landing-stage">
         <div className="stage-disc" aria-hidden="true" />
@@ -72,6 +61,17 @@ export default function Landing() {
           <Hero3D />
         </Suspense>
       </div>
+      <ul className="features">
+        {FEATURES.map((f) => (
+          <li key={f.title}>
+            <span className="feature-zh" aria-hidden="true">{f.zh}</span>
+            <div>
+              <strong>{f.title}</strong>
+              <p>{f.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

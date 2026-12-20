@@ -65,30 +65,30 @@ export default function HowTo() {
 
   return (
     <section className="view view-howto">
-      <div className="howto-hero">
-        <div className="section-head">
-          <p className="eyebrow">How to</p>
-          <h2 className="section-title">How to use Zì Flash</h2>
-          <p className="lede">
-            A few minutes a day is enough. Here's how a session works, and why it helps you remember.
-          </p>
-        </div>
+      <div className="section-head">
+        <p className="eyebrow">How to</p>
+        <h2 className="section-title">How to use Zì Flash</h2>
+        <p className="lede">
+          A few minutes a day is enough. Here's how a session works, and why it helps you remember.
+        </p>
+      </div>
+
+      <div className="howto-climb">
         <div className="stairs-stage">
           <Suspense fallback={null}>
             <StairsScene onStep={setActiveStep} />
           </Suspense>
         </div>
+        <ol className="steps">
+          {STEPS.map((s, i) => (
+            <li key={s.title} className={`step ${activeStep === i + 1 ? "is-active" : ""}`}>
+              <span className="step-num" aria-hidden="true">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
       </div>
-
-      <ol className="steps">
-        {STEPS.map((s, i) => (
-          <li key={s.title} className={`step ${activeStep === i + 1 ? "is-active" : ""}`}>
-            <span className="step-num" aria-hidden="true">{i + 1}</span>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
-          </li>
-        ))}
-      </ol>
 
       <div className="howto-grid">
         <div className="panel">
